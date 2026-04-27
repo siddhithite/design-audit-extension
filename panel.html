@@ -32,10 +32,6 @@ body{font-family:var(--ui);font-size:13px;line-height:1.4;background:var(--s0);c
 .scroll::-webkit-scrollbar-thumb{background:var(--s3);border-radius:3px;}
 .scroll::-webkit-scrollbar-thumb:hover{background:var(--bds);}
 
-/* RESIZE HANDLE */
-.resize-handle{position:absolute;top:0;left:-2px;width:4px;height:100%;cursor:col-resize;z-index:10;}
-.resize-bar{position:absolute;left:1px;top:50%;transform:translateY(-50%);width:2px;height:40px;background:var(--bds);border-radius:1px;opacity:0.5;}
-
 /* HEADER */
 .hdr{display:flex;align-items:center;padding:12px 14px;border-bottom:1px solid var(--bd);gap:8px;flex-shrink:0;position:relative;}
 .logo{width:20px;height:20px;border-radius:var(--r1);background:linear-gradient(135deg,var(--ac),var(--acd));display:flex;align-items:center;justify-content:center;flex-shrink:0;}
@@ -127,8 +123,6 @@ body{font-family:var(--ui);font-size:13px;line-height:1.4;background:var(--s0);c
 .empty-btns{display:flex;gap:6px;margin-top:14px;}
 .empty-btn{padding:8px 14px;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r2);color:var(--t);cursor:pointer;font-family:var(--ui);font-size:12px;font-weight:500;display:flex;align-items:center;gap:6px;}
 .empty-btn:hover{background:var(--s2);}
-.empty-btn-accent{padding:8px 14px;background:var(--ac);color:#0E0F13;border:none;border-radius:var(--r2);cursor:pointer;font-family:var(--ui);font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px;}
-.empty-btn-accent:hover{background:#9D8FF7;}
 
 /* FOOTER */
 .panel-footer{display:flex;align-items:center;padding:8px 12px;border-top:1px solid var(--bd);background:var(--bg);flex-shrink:0;gap:8px;}
@@ -205,14 +199,10 @@ svg.ic{display:block;}
 <!-- MAIN STATE (violations) -->
 <div id="panelMain" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
   <div class="hdr">
-    <div class="resize-handle"><div class="resize-bar"></div></div>
     <div class="logo"><div class="logo-ring"></div></div>
     <div class="hdr-title">Design Audit</div>
     <div class="site-badge" id="mainSiteBadge">page.com</div>
     <div class="hdr-spacer"></div>
-    <button class="hdr-btn" id="hoverModeBtn" title="Hover Mode" style="color:var(--tf);">
-      <svg class="ic" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.5"/><path d="M8 1v3M8 12v3M1 8h3M12 8h3"/></svg>
-    </button>
     <button class="hdr-btn" id="minimizeBtn" title="Minimize">
       <svg class="ic" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 8h10"/></svg>
     </button>
@@ -317,10 +307,6 @@ svg.ic{display:block;}
       <button class="empty-btn" id="emptyRescanBtn">
         <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M13 4v3h-3M3 12v-3h3"/><path d="M13 7A5 5 0 004 6M3 9a5 5 0 009 1"/></svg>
         Run again
-      </button>
-      <button class="empty-btn-accent" id="emptyExportBtn">
-        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg>
-        Export report
       </button>
     </div>
   </div>
