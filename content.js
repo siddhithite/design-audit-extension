@@ -788,7 +788,7 @@ function buildTooltip(v, color, colorBg) {
       </div>
       <div style="font-size:12px;font-weight:600;flex:1;">${v.title}</div>
       <span style="font-size:9px;font-family:monospace;color:#6A7080;text-transform:uppercase;letter-spacing:0.5px;">${v.code || ''}</span>
-      <button onclick="document.getElementById('da-scrim')?.click()" style="width:20px;height:20px;border-radius:4px;border:none;cursor:pointer;background:transparent;color:#9BA1AD;font-size:14px;line-height:1;">×</button>
+      <button data-action="close" style="width:20px;height:20px;border-radius:4px;border:none;cursor:pointer;background:transparent;color:#9BA1AD;font-size:14px;line-height:1;">×</button>
     </div>
     <div style="padding:10px 12px;font-size:12px;color:#9BA1AD;line-height:1.5;">
       Found <code style="color:#E6E8EE;font-family:monospace;font-size:11px;">${v.found}</code> but expected <code style="color:#6AD19A;font-family:monospace;font-size:11px;">${v.expected}</code>
@@ -801,13 +801,21 @@ function buildTooltip(v, color, colorBg) {
       </div>
     </div>
     <div style="display:flex;padding:8px 10px;border-top:1px solid #262A33;background:#14161C;gap:4px;">
-      <button onclick="navigator.clipboard?.writeText('/* ${v.selector} */\\n/* Expected: ${v.expected} */')" style="display:flex;align-items:center;gap:5px;padding:6px 10px;background:#1A1D25;border:1px solid #262A33;border-radius:4px;color:#9BA1AD;cursor:pointer;font-family:Inter,sans-serif;font-size:11px;font-weight:500;">
+      <button data-action="copy" style="display:flex;align-items:center;gap:5px;padding:6px 10px;background:#1A1D25;border:1px solid #262A33;border-radius:4px;color:#9BA1AD;cursor:pointer;font-family:Inter,sans-serif;font-size:11px;font-weight:500;">
         <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="5" width="8" height="8" rx="1"/><path d="M5 10H4a1 1 0 01-1-1V4a1 1 0 011-1h5a1 1 0 011 1v1"/></svg>
         Copy fix
       </button>
       <div style="flex:1;"></div>
     </div>
   `;
+  tt.addEventListener('click', (e) => {
+    const action = e.target.closest('[data-action]')?.dataset.action;
+    if (action === 'close') {
+      removeInspectOverlay();
+    } else if (action === 'copy') {
+      navigator.clipboard?.writeText(`/* ${v.selector} */\n/* Expected: ${v.expected} */`);
+    }
+  });
   return tt;
 }
 

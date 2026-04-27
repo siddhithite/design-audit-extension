@@ -72,16 +72,16 @@ function makeViolationCard(v, idx) {
         </div>
       </div>
       <div class="vcard-actions">
-        <button class="card-btn" onclick="inspectViolation(${idx})">
+        <button class="card-btn" data-action="inspect" data-idx="${idx}">
           <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.5"/><path d="M8 1v3M8 12v3M1 8h3M12 8h3"/></svg>
           Inspect
         </button>
-        <button class="card-btn" onclick="copyFix(${idx})">
+        <button class="card-btn" data-action="copy" data-idx="${idx}">
           <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="8" height="8" rx="1"/><path d="M5 10H4a1 1 0 01-1-1V4a1 1 0 011-1h5a1 1 0 011 1v1"/></svg>
           Copy fix
         </button>
         <div class="card-btn-spacer"></div>
-        <button class="card-btn muted" onclick="dismissCard(${idx})">Dismiss</button>
+        <button class="card-btn muted" data-action="dismiss" data-idx="${idx}">Dismiss</button>
       </div>
     </div>
   </div>`;
@@ -176,6 +176,19 @@ function inspectViolation(idx) {
   if (!v) return;
   window.parent.postMessage({ action: 'INSPECT_ELEMENT', violation: v, idx }, '*');
 }
+
+// ─── Card action delegation (MV3 CSP forbids inline onclick) ─────────
+document.getElementById('violList').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-action]');
+  if (!btn) return;
+  const idx = parseInt(btn.dataset.idx, 10);
+  if (Number.isNaN(idx)) return;
+  switch (btn.dataset.action) {
+    case 'inspect': inspectViolation(idx); break;
+    case 'copy':    copyFix(idx); break;
+    case 'dismiss': dismissCard(idx); break;
+  }
+});
 
 // ─── Tab switching ────────────────────────────────────────────────────
 document.getElementById('tabBar').addEventListener('click', (e) => {
