@@ -73,8 +73,12 @@ body{font-family:var(--ui);font-size:13px;line-height:1.4;background:var(--s0);c
 
 /* VIOLATION LIST */
 .viol-list{flex:1;overflow-y:auto;overflow-x:hidden;background:var(--s0);padding:0 0 8px;}
-.section-hdr{position:sticky;top:0;z-index:2;background:var(--s0);padding:10px 14px 6px;display:flex;align-items:center;gap:6px;font-size:10px;font-family:var(--mo);text-transform:uppercase;letter-spacing:0.6px;font-weight:600;}
+.section-hdr{position:sticky;top:0;z-index:2;background:var(--s0);padding:10px 14px 6px;display:flex;align-items:center;gap:6px;font-size:10px;font-family:var(--mo);text-transform:uppercase;letter-spacing:0.6px;font-weight:600;cursor:pointer;user-select:none;}
+.section-hdr svg{transition:transform 0.2s ease;}
+.section-hdr.collapsed svg{transform:rotate(-90deg);}
 .section-line{flex:1;height:1px;background:var(--bd);margin-left:6px;}
+.section-body{display:flex;flex-direction:column;}
+.section-body.collapsed{display:none;}
 
 /* VIOLATION CARD */
 .vcard{margin:0 10px 6px;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r2);overflow:hidden;position:relative;animation:slideIn 180ms ease both;}

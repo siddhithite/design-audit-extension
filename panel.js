@@ -21,6 +21,7 @@ const sevBg = { critical: T.crbg, warning: T.wabg, info: T.inbg };
 let allViolations = [];
 let activeTab = 'all';
 let dismissedIds = new Set();
+let collapsedSections = new Set();
 
 // ─── Helpers ─────────────────────────────────────────────────────────
 function showPanel(id) {
@@ -109,13 +110,16 @@ function renderViolations() {
   const sevCols = { critical: T.cr, warning: T.wa, info: T.in };
   Object.entries(groups).forEach(([sev, items]) => {
     if (!items.length) return;
-    html += `<div class="section-hdr" style="color:${sevCols[sev]};">
+    const isCollapsed = collapsedSections.has(sev);
+    html += `<div class="section-hdr${isCollapsed ? ' collapsed' : ''}" data-sev="${sev}" style="color:${sevCols[sev]};">
       <svg width="9" height="9" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6l5 4 5-4"/></svg>
       <span>${sevLabels[sev]}</span>
       <span style="color:var(--tf);font-weight:400;">· ${items.length}</span>
       <div class="section-line"></div>
     </div>`;
+    html += `<div class="section-body${isCollapsed ? ' collapsed' : ''}" data-sev-body="${sev}">`;
     items.forEach(({ v, i }) => { html += makeViolationCard(v, i); });
+    html += `</div>`;
   });
 
   list.innerHTML = html;
@@ -179,6 +183,22 @@ function inspectViolation(idx) {
 
 // ─── Card action delegation (MV3 CSP forbids inline onclick) ─────────
 document.getElementById('violList').addEventListener('click', (e) => {
+  const hdr = e.target.closest('.section-hdr');
+  if (hdr) {
+    const sev = hdr.dataset.sev;
+    const body = document.querySelector(`.section-body[data-sev-body="${sev}"]`);
+    if (collapsedSections.has(sev)) {
+      collapsedSections.delete(sev);
+      hdr.classList.remove('collapsed');
+      body?.classList.remove('collapsed');
+    } else {
+      collapsedSections.add(sev);
+      hdr.classList.add('collapsed');
+      body?.classList.add('collapsed');
+    }
+    return;
+  }
+
   const btn = e.target.closest('[data-action]');
   if (!btn) return;
   const idx = parseInt(btn.dataset.idx, 10);
