@@ -698,7 +698,7 @@ function handleInspect(violation, idx) {
     // Scrim
     const scrim = document.createElement('div');
     scrim.id = 'da-scrim';
-    scrim.style.cssText = `position:fixed;inset:0;background:rgba(14,15,19,0.52);z-index:2147483644;pointer-events:none;`;
+    scrim.style.cssText = `position:fixed;inset:0;background:rgba(14,15,19,0.52);z-index:2147483644;cursor:pointer;`;
 
     // Pulsing outline
     const outline = document.createElement('div');
@@ -789,7 +789,7 @@ function buildTooltip(v, color, colorBg) {
       </div>
       <div style="font-size:12px;font-weight:600;flex:1;">${v.title}</div>
       <span style="font-size:9px;font-family:monospace;color:#6A7080;text-transform:uppercase;letter-spacing:0.5px;">${v.code || ''}</span>
-      <button data-action="close" style="width:20px;height:20px;border-radius:4px;border:none;cursor:pointer;background:transparent;color:#9BA1AD;font-size:14px;line-height:1;">×</button>
+      <button data-action="close" aria-label="Close inspect" style="width:28px;height:28px;padding:0;border-radius:4px;border:none;cursor:pointer;background:transparent;color:#9BA1AD;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;flex-shrink:0;">×</button>
     </div>
     <div style="padding:10px 12px;font-size:12px;color:#9BA1AD;line-height:1.5;">
       Found <code style="color:#E6E8EE;font-family:monospace;font-size:11px;">${v.found}</code> but expected <code style="color:#6AD19A;font-family:monospace;font-size:11px;">${v.expected}</code>
