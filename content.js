@@ -908,9 +908,9 @@ function findClosestValue(val, scale) {
 
 function getCssSelector(el) {
   try {
-    if (el.id) return `#${el.id}`;
+    if (el.id) return `#${CSS.escape(el.id)}`;
     const tag = el.tagName.toLowerCase();
-    const classes = [...el.classList].slice(0, 2).join('.');
+    const classes = [...el.classList].slice(0, 2).map(c => CSS.escape(c)).join('.');
     const parent = el.parentElement?.tagName?.toLowerCase();
     if (classes) return `${parent ? parent + ' > ' : ''}${tag}.${classes}`;
     return `${parent ? parent + ' > ' : ''}${tag}`;
