@@ -183,6 +183,7 @@ async function startAudit() {
 
   } catch (err) {
     console.error('[Design Audit] Error:', err);
+    chrome.storage.local.set({ auditResults: [], auditState: 'done' });
     postToPanel({ action: 'AUDIT_COMPLETE', violations: [], host: window.location.hostname });
   }
 
