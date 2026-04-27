@@ -73,3 +73,11 @@ Logs land in different places depending on which context you're debugging:
 ## Maintaining this README
 
 Before any commit is pushed, this README should be reviewed against the diff. If behavior, structure, install/use steps, or the audit categories have changed, update the README in the same commit so it stays an accurate front door to the repo.
+
+A pre-push hook in [`.githooks/pre-push`](.githooks/pre-push) enforces this: if any extension source file (`manifest.json`, `background.js`, `content.js`, `panel.html/js`, `popup.html/js`) changes in a push range without a matching `README.md` change, the push is rejected. Bypass with `git push --no-verify` only when the README is genuinely still accurate.
+
+**One-time setup per clone** (so git uses the in-repo hooks directory):
+
+```sh
+git config core.hooksPath .githooks
+```
