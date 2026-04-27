@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#0E0F13;--s0:#14161C;--s1:#1A1D25;--s2:#22262F;--s3:#2A2F3A;
+  --bd:#262A33;--bds:#353B47;
+  --t:#E6E8EE;--tm:#9BA1AD;--tf:#6A7080;
+  --ac:#8A7AF4;--acd:#6B5CE0;--acbg:rgba(138,122,244,0.12);--acb:rgba(138,122,244,0.28);
+  --cr:#F26A6A;--crbg:rgba(242,106,106,0.10);
+  --wa:#F2B85A;--wabg:rgba(242,184,90,0.10);
+  --in:#5AB8F2;--inbg:rgba(90,184,242,0.10);
+  --su:#6AD19A;--subg:rgba(106,209,154,0.10);
+  --ui:"Inter",ui-sans-serif,system-ui,sans-serif;
+  --mo:"JetBrains Mono","SF Mono",ui-monospace,Menlo,monospace;
+  --r1:4px;--r2:6px;--r3:8px;--r4:12px;--rp:999px;
+}
+html,body{height:100%;overflow:hidden;}
+body{font-family:var(--ui);font-size:13px;line-height:1.4;background:var(--s0);color:var(--t);display:flex;flex-direction:column;}
+
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes da-pulse{0%,100%{transform:scale(1);opacity:.9;}50%{transform:scale(1.015);opacity:1;}}
+@keyframes da-ring-pulse{0%,100%{box-shadow:0 0 0 0 rgba(242,106,106,0.6);}50%{box-shadow:0 0 0 6px rgba(242,106,106,0);}}
+@keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
+@keyframes slideIn{from{transform:translateX(24px);opacity:0;}to{transform:translateX(0);opacity:1;}}
+
+/* SCROLLBAR */
+.scroll::-webkit-scrollbar{width:5px;}
+.scroll::-webkit-scrollbar-track{background:transparent;}
+.scroll::-webkit-scrollbar-thumb{background:var(--s3);border-radius:3px;}
+.scroll::-webkit-scrollbar-thumb:hover{background:var(--bds);}
+
+/* RESIZE HANDLE */
+.resize-handle{position:absolute;top:0;left:-2px;width:4px;height:100%;cursor:col-resize;z-index:10;}
+.resize-bar{position:absolute;left:1px;top:50%;transform:translateY(-50%);width:2px;height:40px;background:var(--bds);border-radius:1px;opacity:0.5;}
+
+/* HEADER */
+.hdr{display:flex;align-items:center;padding:12px 14px;border-bottom:1px solid var(--bd);gap:8px;flex-shrink:0;position:relative;}
+.logo{width:20px;height:20px;border-radius:var(--r1);background:linear-gradient(135deg,var(--ac),var(--acd));display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-ring{width:8px;height:8px;border:1.5px solid #fff;border-radius:50%;border-right-color:transparent;border-bottom-color:transparent;transform:rotate(45deg);}
+.hdr-title{font-weight:600;font-size:13px;letter-spacing:-0.1px;}
+.site-badge{font-size:10px;font-family:var(--mo);color:var(--tf);background:var(--s1);padding:1px 5px;border-radius:3px;border:1px solid var(--bd);letter-spacing:0.3px;}
+.hdr-spacer{flex:1;}
+.hdr-btn{width:26px;height:26px;border-radius:var(--r1);border:none;cursor:pointer;background:transparent;color:var(--tm);display:flex;align-items:center;justify-content:center;}
+.hdr-btn:hover{background:var(--s2);}
+
+/* SCORE SECTION */
+.score-section{padding:16px 14px;border-bottom:1px solid var(--bd);flex-shrink:0;}
+.score-row{display:flex;align-items:center;gap:14px;}
+.score-ring-wrap{position:relative;width:76px;height:76px;flex-shrink:0;}
+.score-ring-wrap svg{transform:rotate(-90deg);}
+.score-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.score-val{font-size:22px;font-weight:600;font-family:var(--mo);letter-spacing:-0.5px;line-height:1;}
+.score-denom{font-size:9px;color:var(--tf);font-family:var(--mo);letter-spacing:0.5px;margin-top:2px;}
+.score-meta{flex:1;min-width:0;}
+.score-eyebrow{font-size:10px;color:var(--tf);font-family:var(--mo);text-transform:uppercase;letter-spacing:0.6px;display:flex;align-items:baseline;gap:6px;}
+.score-status{color:var(--wa);}
+.sev-pills{display:flex;flex-direction:column;gap:5px;margin-top:6px;}
+.sev-pill{display:flex;align-items:center;gap:6px;font-size:11px;}
+.sev-count{font-weight:500;font-family:var(--mo);min-width:16px;}
+.sev-text{color:var(--tm);}
+.scan-foot{display:flex;align-items:center;margin-top:12px;gap:6px;}
+.scan-time{font-size:10px;color:var(--tf);font-family:var(--mo);flex:1;}
+.rescan-btn{display:flex;align-items:center;gap:5px;padding:5px 9px;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r1);color:var(--tm);cursor:pointer;font-family:var(--ui);font-size:11px;font-weight:500;}
+.rescan-btn:hover{background:var(--s2);}
+
+/* FILTER TABS */
+.tabs{display:flex;gap:4px;padding:8px 10px;overflow-x:auto;border-bottom:1px solid var(--bd);flex-shrink:0;background:var(--s0);}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:var(--rp);border:none;cursor:pointer;background:transparent;color:var(--tm);font-family:var(--ui);font-size:12px;font-weight:500;flex-shrink:0;white-space:nowrap;}
+.tab.active{background:var(--acbg);color:var(--ac);font-weight:600;}
+.tab:hover:not(.active){background:var(--s1);}
+.tab-count{font-size:10px;font-family:var(--mo);opacity:0.7;padding:0 5px;border-radius:3px;background:var(--s1);}
+.tab.active .tab-count{background:rgba(138,122,244,0.15);}
+
+/* VIOLATION LIST */
+.viol-list{flex:1;overflow-y:auto;overflow-x:hidden;background:var(--s0);padding:0 0 8px;}
+.section-hdr{position:sticky;top:0;z-index:2;background:var(--s0);padding:10px 14px 6px;display:flex;align-items:center;gap:6px;font-size:10px;font-family:var(--mo);text-transform:uppercase;letter-spacing:0.6px;font-weight:600;}
+.section-line{flex:1;height:1px;background:var(--bd);margin-left:6px;}
+
+/* VIOLATION CARD */
+.vcard{margin:0 10px 6px;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r2);overflow:hidden;position:relative;animation:slideIn 180ms ease both;}
+.vcard:hover{background:var(--s2);border-color:var(--bds);box-shadow:0 4px 12px rgba(0,0,0,0.25);transform:translateY(-1px);}
+.vcard.dismissed{opacity:0.35;pointer-events:none;}
+.vcard-bar{position:absolute;left:0;top:0;bottom:0;width:2px;}
+.vcard-body{padding:9px 11px 10px 13px;}
+.vcard-top{display:flex;align-items:center;gap:6px;}
+.vcard-icon{width:18px;height:18px;border-radius:var(--r1);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.vcard-title{font-size:12px;font-weight:600;letter-spacing:-0.1px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.vcard-code{font-size:9px;font-family:var(--mo);color:var(--tf);text-transform:uppercase;letter-spacing:0.5px;}
+.vcard-selector{font-size:11px;font-family:var(--mo);color:var(--tm);margin-top:6px;padding-left:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.vcard-diff{padding-left:24px;margin-top:6px;}
+.diff{font-size:11px;font-family:var(--mo);display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--bd);border-radius:var(--r1);padding:5px 8px;overflow-x:auto;white-space:nowrap;}
+.diff::-webkit-scrollbar{display:none;}
+.diff-before{color:var(--cr);text-decoration:line-through;text-decoration-color:rgba(242,106,106,0.4);}
+.diff-after{color:var(--su);}
+.vcard-actions{display:flex;align-items:center;gap:4px;padding-left:24px;margin-top:8px;}
+.card-btn{display:flex;align-items:center;gap:4px;padding:4px 7px;background:transparent;border:none;border-radius:var(--r1);color:var(--tm);cursor:pointer;font-family:var(--ui);font-size:11px;font-weight:500;}
+.card-btn:hover{background:var(--s3);color:var(--t);}
+.card-btn.muted{color:var(--tf);}
+.card-btn-spacer{flex:1;}
+
+/* LOADING STATE */
+.loading-prog{height:2px;background:var(--s2);flex-shrink:0;position:relative;overflow:hidden;}
+.loading-prog-fill{position:absolute;inset:0;background:var(--ac);box-shadow:0 0 8px var(--ac);width:0%;transition:width 0.5s;}
+.loading-section{padding:18px 14px;border-bottom:1px solid var(--bd);flex-shrink:0;}
+.loading-row{display:flex;align-items:center;gap:14px;}
+.loading-ring{width:76px;height:76px;border-radius:50%;border:5px solid var(--s2);border-top-color:var(--ac);animation:spin 1.2s linear infinite;flex-shrink:0;}
+.loading-stage{font-size:12px;font-weight:600;letter-spacing:-0.1px;}
+.loading-sub{font-size:11px;color:var(--tm);font-family:var(--mo);margin-top:4px;display:flex;align-items:center;gap:6px;}
+.loading-dot{width:5px;height:5px;border-radius:50%;background:var(--ac);box-shadow:0 0 6px var(--ac);display:inline-block;}
+.loading-steps{display:flex;gap:3px;margin-top:10px;}
+.loading-step{flex:1;height:3px;border-radius:2px;}
+
+/* SKELETON */
+.skel{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r2);padding:10px 12px;margin:0 10px 6px;}
+.skel-row{display:flex;gap:8px;align-items:center;}
+.skel-box{border-radius:3px;background:linear-gradient(90deg,var(--s2) 0%,var(--s3) 50%,var(--s2) 100%);background-size:400px 100%;animation:shimmer 1.6s infinite linear;}
+
+/* EMPTY STATE */
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;gap:8px;}
+.empty-art{position:relative;width:100px;height:100px;margin-bottom:4px;}
+.empty-title{font-size:18px;font-weight:600;letter-spacing:-0.3px;margin-top:4px;}
+.empty-sub{font-size:12px;color:var(--tm);max-width:220px;line-height:1.5;}
+.empty-btns{display:flex;gap:6px;margin-top:14px;}
+.empty-btn{padding:8px 14px;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r2);color:var(--t);cursor:pointer;font-family:var(--ui);font-size:12px;font-weight:500;display:flex;align-items:center;gap:6px;}
+.empty-btn:hover{background:var(--s2);}
+.empty-btn-accent{padding:8px 14px;background:var(--ac);color:#0E0F13;border:none;border-radius:var(--r2);cursor:pointer;font-family:var(--ui);font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px;}
+.empty-btn-accent:hover{background:#9D8FF7;}
+
+/* FOOTER */
+.panel-footer{display:flex;align-items:center;padding:8px 12px;border-top:1px solid var(--bd);background:var(--bg);flex-shrink:0;gap:8px;}
+.export-btn{display:flex;align-items:center;gap:5px;padding:5px 9px;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r1);color:var(--tm);cursor:pointer;font-family:var(--ui);font-size:11px;font-weight:500;}
+.export-btn:hover{background:var(--s2);}
+.footer-count{font-size:10px;color:var(--tf);font-family:var(--mo);}
+
+/* INSPECT OVERLAY */
+.inspect-scrim{position:fixed;inset:0;background:rgba(14,15,19,0.55);z-index:2147483646;pointer-events:none;}
+.inspect-outline{position:fixed;border:2px solid var(--cr);border-radius:6px;animation:da-pulse 1.6s ease-in-out infinite,da-ring-pulse 1.6s ease-in-out infinite;box-shadow:0 0 0 4px var(--crbg),0 0 24px rgba(242,106,106,0.4);z-index:2147483647;pointer-events:none;}
+.inspect-badge{position:absolute;bottom:100%;left:0;margin-bottom:8px;background:var(--cr);color:#0E0F13;padding:4px 8px;border-radius:var(--r1);font-size:10px;font-weight:600;font-family:var(--ui);letter-spacing:0.2px;display:flex;align-items:center;gap:5px;white-space:nowrap;}
+.inspect-tooltip{position:fixed;width:280px;background:var(--s0);border:1px solid var(--bds);border-radius:var(--r3);color:var(--t);font-family:var(--ui);box-shadow:0 12px 40px rgba(0,0,0,0.6);overflow:hidden;z-index:2147483648;}
+.tt-hdr{padding:10px 12px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:8px;}
+.tt-icon{width:20px;height:20px;border-radius:var(--r1);background:var(--crbg);color:var(--cr);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.tt-title{font-size:12px;font-weight:600;flex:1;}
+.tt-code{font-size:9px;font-family:var(--mo);color:var(--tf);letter-spacing:0.5px;text-transform:uppercase;}
+.tt-close{width:20px;height:20px;border-radius:var(--r1);border:none;cursor:pointer;background:transparent;color:var(--tm);display:flex;align-items:center;justify-content:center;}
+.tt-body{padding:10px 12px;font-size:12px;color:var(--tm);line-height:1.5;}
+.tt-fix-label{font-size:10px;font-family:var(--mo);color:var(--tf);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:5px;}
+.tt-fix{font-size:11px;font-family:var(--mo);background:var(--bg);border:1px solid var(--bd);border-radius:var(--r1);padding:7px 9px;color:var(--t);line-height:1.5;}
+.tt-fix-wrap{padding:0 12px 10px;}
+.tt-footer{display:flex;padding:8px 10px;border-top:1px solid var(--bd);background:var(--bg);gap:4px;}
+.tt-btn{display:flex;align-items:center;gap:5px;padding:6px 10px;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r1);color:var(--tm);cursor:pointer;font-family:var(--ui);font-size:11px;font-weight:500;}
+.tt-btn:hover{background:var(--s2);}
+.tt-btn-accent{display:flex;align-items:center;gap:5px;padding:6px 10px;background:var(--acbg);border:1px solid var(--acb);border-radius:var(--r1);color:var(--ac);cursor:pointer;font-family:var(--ui);font-size:11px;font-weight:500;}
+.tt-btn-accent:hover{background:rgba(138,122,244,0.2);}
+.esc-hint{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:7px 12px;background:var(--s0);border:1px solid var(--bd);border-radius:var(--rp);font-size:11px;color:var(--tm);font-family:var(--ui);z-index:2147483649;white-space:nowrap;}
+.kbd-mini{background:var(--s2);border:1px solid var(--bd);border-radius:3px;padding:1px 5px;font-size:10px;font-family:var(--mo);color:var(--t);min-width:14px;text-align:center;display:inline-block;}
+
+svg.ic{display:block;}
+</style>
+</head>
+<body>
+
+<!-- PANEL STATES: loading / main / empty -->
+
+<!-- LOADING STATE (shown during scan) -->
+<div id="panelLoading" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
+  <div class="hdr">
+    <div class="logo"><div class="logo-ring"></div></div>
+    <div class="hdr-title">Design Audit</div>
+    <div class="site-badge" id="loadingSiteBadge">scanning…</div>
+    <div class="hdr-spacer"></div>
+    <button class="hdr-btn" id="loadingCloseBtn" title="Close">
+      <svg class="ic" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+    </button>
+  </div>
+  <div class="loading-prog"><div class="loading-prog-fill" id="loadingProg"></div></div>
+  <div class="loading-section">
+    <div class="loading-row">
+      <div class="loading-ring"></div>
+      <div style="flex:1;">
+        <div class="loading-stage" id="loadingStage">Walking DOM…</div>
+        <div class="loading-sub"><span class="loading-dot"></span><span id="loadingNodeCount">Scanning nodes</span></div>
+        <div class="loading-steps" id="loadingSteps">
+          <div class="loading-step" style="background:var(--s2);"></div>
+          <div class="loading-step" style="background:var(--s2);"></div>
+          <div class="loading-step" style="background:var(--s2);"></div>
+          <div class="loading-step" style="background:var(--s2);"></div>
+          <div class="loading-step" style="background:var(--s2);"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:10px 14px 6px;font-size:10px;font-family:var(--mo);color:var(--tf);text-transform:uppercase;letter-spacing:0.6px;">Building report…</div>
+  <div class="viol-list scroll" style="flex:1;">
+    <div id="skeletonList"></div>
+  </div>
+  <div class="panel-footer">
+    <div class="footer-count">Scanning…</div>
+  </div>
+</div>
+
+<!-- MAIN STATE (violations) -->
+<div id="panelMain" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
+  <div class="hdr">
+    <div class="resize-handle"><div class="resize-bar"></div></div>
+    <div class="logo"><div class="logo-ring"></div></div>
+    <div class="hdr-title">Design Audit</div>
+    <div class="site-badge" id="mainSiteBadge">page.com</div>
+    <div class="hdr-spacer"></div>
+    <button class="hdr-btn" id="hoverModeBtn" title="Hover Mode" style="color:var(--tf);">
+      <svg class="ic" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.5"/><path d="M8 1v3M8 12v3M1 8h3M12 8h3"/></svg>
+    </button>
+    <button class="hdr-btn" id="minimizeBtn" title="Minimize">
+      <svg class="ic" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 8h10"/></svg>
+    </button>
+    <button class="hdr-btn" id="closeBtn" title="Close">
+      <svg class="ic" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+    </button>
+  </div>
+
+  <!-- SCORE -->
+  <div class="score-section">
+    <div class="score-row">
+      <div class="score-ring-wrap">
+        <svg width="76" height="76" id="scoreRingSvg">
+          <circle cx="38" cy="38" r="33" fill="none" stroke="var(--s2)" stroke-width="5"/>
+          <circle cx="38" cy="38" r="33" fill="none" stroke="var(--wa)" stroke-width="5"
+            stroke-dasharray="207.3" stroke-dashoffset="207.3" stroke-linecap="round" id="scoreArc"
+            style="filter:drop-shadow(0 0 4px var(--wabg));transition:stroke-dashoffset 0.6s ease,stroke 0.3s;"/>
+        </svg>
+        <div class="score-inner">
+          <div class="score-val" id="scoreVal" style="color:var(--wa);">0</div>
+          <div class="score-denom">/ 100</div>
+        </div>
+      </div>
+      <div class="score-meta">
+        <div class="score-eyebrow">Audit score <span class="score-status" id="scoreStatus">calculating</span></div>
+        <div class="sev-pills">
+          <div class="sev-pill">
+            <svg width="10" height="10" viewBox="0 0 16 16" fill="var(--cr)" stroke="none"><circle cx="8" cy="8" r="3"/></svg>
+            <span class="sev-count" style="color:var(--cr);" id="panelCrit">0</span>
+            <span class="sev-text">Critical</span>
+          </div>
+          <div class="sev-pill">
+            <svg width="10" height="10" viewBox="0 0 16 16" fill="var(--wa)" stroke="none"><path d="M8 3l6 10H2z"/></svg>
+            <span class="sev-count" style="color:var(--wa);" id="panelWarn">0</span>
+            <span class="sev-text">Warnings</span>
+          </div>
+          <div class="sev-pill">
+            <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="var(--in)" stroke-width="1.5"><circle cx="8" cy="8" r="4"/></svg>
+            <span class="sev-count" style="color:var(--in);" id="panelInfo">0</span>
+            <span class="sev-text">Suggestions</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scan-foot">
+      <div class="scan-time" id="scanTime">Just scanned</div>
+      <button class="rescan-btn" id="rescanPanelBtn">
+        <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M13 4v3h-3M3 12v-3h3"/><path d="M13 7A5 5 0 004 6M3 9a5 5 0 009 1"/></svg>
+        Re-scan
+      </button>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs" id="tabBar">
+    <button class="tab active" data-tab="all">All <span class="tab-count" id="tabAll">0</span></button>
+    <button class="tab" data-tab="colors">Colors <span class="tab-count" id="tabColors">0</span></button>
+    <button class="tab" data-tab="typography">Type <span class="tab-count" id="tabType">0</span></button>
+    <button class="tab" data-tab="spacing">Spacing <span class="tab-count" id="tabSpacing">0</span></button>
+    <button class="tab" data-tab="components">Components <span class="tab-count" id="tabComp">0</span></button>
+    <button class="tab" data-tab="iconography">Icons <span class="tab-count" id="tabIcon">0</span></button>
+  </div>
+
+  <!-- VIOLATIONS -->
+  <div class="viol-list scroll" id="violList"></div>
+
+  <!-- FOOTER -->
+  <div class="panel-footer">
+    <button class="export-btn" id="exportBtn">
+      <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg>
+      Export
+      <svg width="9" height="9" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6l5 4 5-4"/></svg>
+    </button>
+    <div class="hdr-spacer"></div>
+    <div class="footer-count" id="footerCount">Showing 0 issues</div>
+  </div>
+</div>
+
+<!-- EMPTY STATE -->
+<div id="panelEmpty" style="display:none;flex-direction:column;flex:1;">
+  <div class="hdr">
+    <div class="logo"><div class="logo-ring"></div></div>
+    <div class="hdr-title">Design Audit</div>
+    <div class="hdr-spacer"></div>
+    <button class="hdr-btn" id="emptyCloseBtn" title="Close">
+      <svg class="ic" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+    </button>
+  </div>
+  <div class="empty">
+    <div class="empty-art">
+      <div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,var(--acbg),transparent 70%);"></div>
+      <svg width="100" height="100" viewBox="0 0 120 120" style="position:relative;">
+        <circle cx="60" cy="60" r="40" fill="none" stroke="var(--bd)" stroke-width="1"/>
+        <circle cx="60" cy="60" r="28" fill="none" stroke="var(--bds)" stroke-width="1" stroke-dasharray="2 3"/>
+        <circle cx="60" cy="60" r="16" fill="var(--s2)" stroke="var(--su)" stroke-width="1.5"/>
+        <path d="M52 60l6 6 12-12" fill="none" stroke="var(--su)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="empty-title">All clear</div>
+    <div class="empty-sub">No design system deviations detected. Every token, component and spacing value matches the detected baseline.</div>
+    <div class="empty-btns">
+      <button class="empty-btn" id="emptyRescanBtn">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M13 4v3h-3M3 12v-3h3"/><path d="M13 7A5 5 0 004 6M3 9a5 5 0 009 1"/></svg>
+        Run again
+      </button>
+      <button class="empty-btn-accent" id="emptyExportBtn">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg>
+        Export report
+      </button>
+    </div>
+  </div>
+  <div class="panel-footer">
+    <div class="footer-count">0 issues found</div>
+  </div>
+</div>
+
+<script src="panel.js"></script>
+</body>
+</html>

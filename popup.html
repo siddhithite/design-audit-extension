@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#0E0F13;--s0:#14161C;--s1:#1A1D25;--s2:#22262F;--s3:#2A2F3A;
+  --bd:#262A33;--bds:#353B47;
+  --t:#E6E8EE;--tm:#9BA1AD;--tf:#6A7080;
+  --ac:#8A7AF4;--acd:#6B5CE0;--acbg:rgba(138,122,244,0.12);--acb:rgba(138,122,244,0.28);
+  --cr:#F26A6A;--crbg:rgba(242,106,106,0.10);
+  --wa:#F2B85A;--wabg:rgba(242,184,90,0.10);
+  --in:#5AB8F2;--inbg:rgba(90,184,242,0.10);
+  --su:#6AD19A;--subg:rgba(106,209,154,0.10);
+  --ui:"Inter",ui-sans-serif,system-ui,sans-serif;
+  --mo:"JetBrains Mono","SF Mono",ui-monospace,Menlo,monospace;
+  --r1:4px;--r2:6px;--r3:8px;--r4:12px;--rp:999px;
+}
+body{width:340px;background:var(--s0);color:var(--t);font-family:var(--ui);font-size:13px;line-height:1.45;overflow:hidden;}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes shimmer{0%{background-position:-200px 0}100%{background-position:200px 0}}
+
+/* HEADER */
+.hdr{padding:14px 16px 12px;border-bottom:1px solid var(--bd);}
+.hdr-row{display:flex;align-items:center;gap:8px;}
+.logo{width:22px;height:22px;border-radius:var(--r2);background:linear-gradient(135deg,var(--ac),var(--acd));display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-ring{width:10px;height:10px;border:1.8px solid #fff;border-radius:50%;border-right-color:transparent;border-bottom-color:transparent;transform:rotate(45deg);}
+.hdr-title{font-weight:600;font-size:14px;letter-spacing:-0.1px;flex:1;}
+.icon-btn{width:24px;height:24px;border-radius:var(--r1);border:none;cursor:pointer;background:transparent;color:var(--tm);display:flex;align-items:center;justify-content:center;}
+.icon-btn:hover{background:var(--s2);}
+.hdr-sub{font-size:11px;color:var(--tm);margin-top:6px;font-family:var(--mo);letter-spacing:0.2px;}
+
+/* PAGE PREVIEW */
+.page-preview{margin:12px 16px;padding:10px 12px;background:var(--s1);border-radius:var(--r2);border:1px solid var(--bd);display:flex;align-items:center;gap:10px;}
+.favicon{width:22px;height:22px;border-radius:var(--r1);background:var(--s3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--tm);flex-shrink:0;}
+.page-info{flex:1;min-width:0;}
+.page-host{font-size:12px;font-weight:500;}
+.page-path{font-size:11px;color:var(--tf);font-family:var(--mo);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--su);box-shadow:0 0 0 3px var(--subg);flex-shrink:0;}
+
+/* SCOPE */
+.scope-label{font-size:10px;color:var(--tf);font-family:var(--mo);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:8px;display:flex;justify-content:space-between;}
+.cats{padding:4px 16px 14px;}
+.cat-wrap{display:flex;flex-wrap:wrap;gap:6px;}
+.cat{display:flex;align-items:center;gap:6px;padding:6px 10px 6px 8px;border-radius:var(--rp);background:var(--acbg);border:1px solid var(--acb);color:var(--ac);font-size:12px;font-weight:500;cursor:pointer;}
+
+/* STATES */
+.no-scan{margin:0 16px 14px;padding:14px;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r2);display:flex;align-items:center;gap:12px;}
+.scan-icon{width:34px;height:34px;border-radius:50%;border:1.5px dashed var(--bds);display:flex;align-items:center;justify-content:center;color:var(--tf);flex-shrink:0;}
+.scan-title{font-size:12px;font-weight:500;}
+.scan-sub{font-size:11px;color:var(--tf);margin-top:2px;}
+
+/* SCANNING STATE */
+.scanning-box{margin:0 16px 14px;padding:16px 14px;background:var(--s1);border:1px solid var(--acb);border-radius:var(--r2);}
+.spin-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.spinner{width:14px;height:14px;border-radius:50%;border:2px solid var(--acbg);border-top-color:var(--ac);animation:spin .9s linear infinite;flex-shrink:0;}
+.prog-bar{height:3px;background:var(--s3);border-radius:2px;overflow:hidden;margin-bottom:10px;}
+.prog-fill{height:100%;background:var(--ac);box-shadow:0 0 8px var(--ac);border-radius:2px;transition:width 0.3s;}
+.stage{font-size:11px;color:var(--tm);font-family:var(--mo);}
+.checklist{margin-top:10px;display:flex;flex-direction:column;gap:4px;}
+.check-row{display:flex;align-items:center;gap:8px;font-size:11px;font-family:var(--mo);}
+.check-done{color:var(--tm);}
+.check-pending{color:var(--tf);}
+
+/* COMPLETE STATE */
+.complete-box{margin:0 16px 12px;padding:14px;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r2);}
+.score-big{font-size:24px;font-weight:600;letter-spacing:-0.6px;color:var(--wa);}
+.score-sub{font-size:13px;color:var(--tf);font-weight:400;margin-left:4px;}
+.scan-meta{font-size:11px;color:var(--tf);margin-top:2px;font-family:var(--mo);}
+.score-num{font-size:20px;font-weight:600;color:var(--wa);font-family:var(--mo);letter-spacing:-0.5px;}
+.sev-chips{display:flex;gap:6px;margin-top:12px;}
+.sev-chip{flex:1;padding:6px 8px;border-radius:var(--r1);}
+.sev-count{font-size:13px;font-weight:600;font-family:var(--mo);letter-spacing:-0.3px;}
+.sev-label{font-size:10px;color:var(--tm);margin-top:1px;}
+
+/* BUTTONS */
+.btn-primary{width:100%;padding:11px 14px;border:none;cursor:pointer;background:var(--ac);color:#0E0F13;border-radius:var(--r2);font-family:var(--ui);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;letter-spacing:-0.1px;}
+.btn-primary:hover{background:#9D8FF7;}
+.btn-ghost{width:100%;padding:9px 12px;cursor:pointer;background:transparent;color:var(--tm);border-radius:var(--r2);border:1px solid var(--bd);font-family:var(--ui);font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:6px;}
+.btn-ghost:hover{background:var(--s2);}
+.btn-wrap{padding:0 16px 14px;display:flex;flex-direction:column;gap:6px;}
+
+/* FOOTER */
+.footer{padding:10px 16px;border-top:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;background:var(--bg);}
+.footer-l{font-size:10px;color:var(--tf);font-family:var(--mo);letter-spacing:0.3px;}
+.kbd-row{display:flex;gap:3px;align-items:center;}
+.kbd{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r1);padding:2px 6px;font-size:10px;font-family:var(--mo);color:var(--tm);font-weight:500;min-width:18px;text-align:center;}
+.plus{color:var(--tf);font-size:10px;}
+
+/* SVG ICONS */
+svg.ic{display:inline-block;vertical-align:middle;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-row">
+    <div class="logo"><div class="logo-ring"></div></div>
+    <div class="hdr-title">Design Audit</div>
+    <button class="icon-btn" title="Settings">
+      <svg class="ic" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.5 3.5l1.5 1.5M11 11l1.5 1.5M3.5 12.5l1.5-1.5M11 5l1.5-1.5"/></svg>
+    </button>
+  </div>
+  <div class="hdr-sub">SYSTEM · Auto-detect · v1.0.0</div>
+</div>
+
+<!-- PAGE PREVIEW -->
+<div class="page-preview">
+  <div class="favicon" id="faviconLetter">?</div>
+  <div class="page-info">
+    <div class="page-host" id="pageHost">Loading…</div>
+    <div class="page-path" id="pagePath"></div>
+  </div>
+  <div class="status-dot"></div>
+</div>
+
+<!-- DEFAULT STATE -->
+<div id="stateDefault">
+  <div class="no-scan">
+    <div class="scan-icon">
+      <svg class="ic" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5V3h2M11 3h2v2M13 11v2h-2M5 13H3v-2M3 8h10"/></svg>
+    </div>
+    <div>
+      <div class="scan-title">No scan yet</div>
+      <div class="scan-sub">Run an audit to see violations</div>
+    </div>
+  </div>
+  <div class="cats">
+    <div class="scope-label"><span>Audit scope</span><span>5/5</span></div>
+    <div class="cat-wrap">
+      <div class="cat"><svg class="ic" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><circle cx="5.5" cy="6" r=".8" fill="currentColor" stroke="none"/><circle cx="9.5" cy="5" r=".8" fill="currentColor" stroke="none"/><circle cx="11" cy="8.5" r=".8" fill="currentColor" stroke="none"/></svg>Colors</div>
+      <div class="cat"><svg class="ic" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h8M8 3v10M5.5 13h5"/></svg>Typography</div>
+      <div class="cat"><svg class="ic" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v8M14 4v8M4 8h8M4 6.5L2.5 8 4 9.5M12 6.5L13.5 8 12 9.5"/></svg>Spacing</div>
+      <div class="cat"><svg class="ic" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="5" height="5" rx=".5"/><rect x="9" y="2" width="5" height="5" rx=".5"/><rect x="2" y="9" width="5" height="5" rx=".5"/><rect x="9" y="9" width="5" height="5" rx=".5"/></svg>Components</div>
+      <div class="cat"><svg class="ic" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l3 3 7-7"/></svg>Iconography</div>
+    </div>
+  </div>
+  <div class="btn-wrap">
+    <button class="btn-primary" id="runBtn">
+      <svg class="ic" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" stroke="none"><path d="M5 3.5v9l7-4.5z"/></svg>
+      Run Audit
+    </button>
+  </div>
+</div>
+
+<!-- SCANNING STATE -->
+<div id="stateScanning" style="display:none;">
+  <div class="scanning-box">
+    <div class="spin-row">
+      <div class="spinner"></div>
+      <div style="font-size:12px;font-weight:500;flex:1;">Scanning page</div>
+      <div style="font-size:11px;color:var(--tm);font-family:var(--mo);" id="pctLabel">0%</div>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+    <div class="stage" id="stageLabel">Walking DOM…</div>
+    <div class="checklist" id="checklist">
+      <div class="check-row check-pending" id="ck0"><span style="width:10px;display:inline-flex;align-items:center;justify-content:center;"><span style="width:4px;height:4px;border-radius:50%;background:var(--tf);display:block;"></span></span>&nbsp;DOM tree walked</div>
+      <div class="check-row check-pending" id="ck1"><span style="width:10px;display:inline-flex;align-items:center;justify-content:center;"><span style="width:4px;height:4px;border-radius:50%;background:var(--tf);display:block;"></span></span>&nbsp;Color palette detected</div>
+      <div class="check-row check-pending" id="ck2"><span style="width:10px;display:inline-flex;align-items:center;justify-content:center;"><span style="width:4px;height:4px;border-radius:50%;background:var(--tf);display:block;"></span></span>&nbsp;Type scale collected</div>
+      <div class="check-row check-pending" id="ck3"><span style="width:10px;display:inline-flex;align-items:center;justify-content:center;"><span style="width:4px;height:4px;border-radius:50%;background:var(--tf);display:block;"></span></span>&nbsp;Component boundaries</div>
+      <div class="check-row check-pending" id="ck4"><span style="width:10px;display:inline-flex;align-items:center;justify-content:center;"><span style="width:4px;height:4px;border-radius:50%;background:var(--tf);display:block;"></span></span>&nbsp;Building report</div>
+    </div>
+  </div>
+  <div class="btn-wrap">
+    <button class="btn-ghost" id="cancelBtn">
+      <svg class="ic" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+      Cancel scan
+    </button>
+  </div>
+</div>
+
+<!-- COMPLETE STATE -->
+<div id="stateComplete" style="display:none;">
+  <div class="complete-box">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;">
+      <div>
+        <div><span class="score-big" id="totalIssues">47</span><span class="score-sub">issues</span></div>
+        <div class="scan-meta">Scanned just now · <span id="nodeCount">0</span> nodes</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:11px;color:var(--tm);">Score</div>
+        <div class="score-num" id="scoreDisplay">68<span style="font-size:11px;color:var(--tf);">/100</span></div>
+      </div>
+    </div>
+    <div class="sev-chips">
+      <div class="sev-chip" style="background:var(--crbg);border:1px solid rgba(242,106,106,0.2);">
+        <div class="sev-count" style="color:var(--cr);" id="critCount">0</div>
+        <div class="sev-label">Critical</div>
+      </div>
+      <div class="sev-chip" style="background:var(--wabg);border:1px solid rgba(242,184,90,0.2);">
+        <div class="sev-count" style="color:var(--wa);" id="warnCount">0</div>
+        <div class="sev-label">Warnings</div>
+      </div>
+      <div class="sev-chip" style="background:var(--inbg);border:1px solid rgba(90,184,242,0.2);">
+        <div class="sev-count" style="color:var(--in);" id="infoCount">0</div>
+        <div class="sev-label">Hints</div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-wrap">
+    <button class="btn-primary" id="openPanelBtn">
+      <svg class="ic" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8s2.5-4.5 7-4.5S15 8 15 8s-2.5 4.5-7 4.5S1 8 1 8z"/><circle cx="8" cy="8" r="1.8"/></svg>
+      Open Panel
+    </button>
+    <button class="btn-ghost" id="rescanBtn">
+      <svg class="ic" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M13 4v3h-3M3 12v-3h3"/><path d="M13 7A5 5 0 004 6M3 9a5 5 0 009 1"/></svg>
+      Re-run Audit
+    </button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <span class="footer-l">Open panel</span>
+  <div class="kbd-row">
+    <kbd class="kbd">Alt</kbd>
+    <span class="plus">+</span>
+    <kbd class="kbd">D</kbd>
+  </div>
+</div>
+
+</body>
+</html>
